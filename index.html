@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSU-MCEST — Maigo College of Education, Science and Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112040;
+    --navy-light: #1a3060;
+    --gold: #c9952a;
+    --gold-light: #e6b84a;
+    --cream: #faf7f0;
+    --white: #ffffff;
+    --text-muted: #8a9bb8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--navy); overflow-x: hidden; }
+
+  
+  .slide-img-placeholder img,
+  .about-img-main img,
+  .about-img-accent img,
+  .news-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,149,42,0.2);
+    transition: padding 0.3s;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+  .nav-logo-circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-weight: 700; font-size: 13px;
+    color: var(--gold); letter-spacing: 0.5px; overflow: hidden; flex-shrink: 0;
+  }
+ 
+  .nav-logo-circle img {
+    width: 100%; height: 100%; object-fit: contain; display: block;
+  }
+  .nav-brand-text { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; color: var(--white); letter-spacing: 0.5px; }
+  .nav-brand-text span { display: block; font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 0.65rem; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta { padding: 0.55rem 1.5rem; border: 1px solid var(--gold); color: var(--gold) !important; border-radius: 2px; }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--navy) !important; }
+
+ 
+  .hero { min-height: 100vh; background: var(--navy); position: relative; display: flex; align-items: center; overflow: hidden; padding-bottom: 4rem; }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 70% 50%, rgba(201,149,42,0.08) 0%, transparent 60%),
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.015) 40px, rgba(255,255,255,0.015) 41px);
+  }
+  .hero-year-stripe { position: absolute; right: 0; top: 0; bottom: 0; width: 45%; background: var(--navy-mid); clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%); }
+  .hero-content { position: relative; z-index: 2; padding: 8rem 4rem 4rem; max-width: 600px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.2rem); font-weight: 900; color: var(--white); line-height: 1.1; margin-bottom: 1.5rem; }
+  .hero-title em { font-style: normal; color: var(--gold-light); }
+  .hero-subtitle { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.8; max-width: 440px; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+  .btn-primary { padding: 0.85rem 2rem; background: var(--gold); color: var(--navy); text-decoration: none; font-weight: 500; font-size: 0.88rem; letter-spacing: 0.5px; border-radius: 2px; transition: background 0.2s, transform 0.15s; display: inline-block; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline { padding: 0.85rem 2rem; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.88rem; border-radius: 2px; transition: border-color 0.2s, color 0.2s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-visit { padding: 0.85rem 1.5rem; border: 1px solid rgba(201,149,42,0.4); color: var(--gold); text-decoration: none; font-size: 0.88rem; border-radius: 2px; transition: all 0.2s; background: rgba(201,149,42,0.08); }
+  .btn-visit:hover { background: rgba(201,149,42,0.18); border-color: var(--gold); }
+  .hero-stats { display: flex; gap: 3rem; flex-wrap: wrap; }
+  .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
+  .hero-stat-label { font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+
+  .ticker-strip { background: var(--gold); padding: 0.7rem 0; overflow: hidden; white-space: nowrap; }
+  .ticker-inner { display: inline-flex; animation: ticker 30s linear infinite; }
+  .ticker-inner span { font-size: 0.75rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); padding: 0 2.5rem; }
+  .ticker-sep { color: rgba(10,22,40,0.35); }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+ 
+  .section-eyebrow { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); display: block; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 1.5rem; }
+
+
+  .about { padding: 7rem 4rem; background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-body { font-size: 0.95rem; color: #3d4f6a; line-height: 1.85; font-weight: 300; margin-bottom: 2rem; }
+  .about-highlight-box { border-left: 3px solid var(--gold); padding: 1rem 1.5rem; background: rgba(201,149,42,0.06); border-radius: 0 4px 4px 0; font-size: 0.9rem; color: #5a4010; font-style: italic; line-height: 1.7; margin-bottom: 2rem; }
+  .about-visual { position: relative; }
+
+ 
+  .about-img-main { width: 100%; aspect-ratio: 4/5; background: var(--navy-mid); border-radius: 4px; overflow: hidden; }
+
+ 
+  .about-img-accent { position: absolute; bottom: -2rem; right: -2rem; width: 55%; aspect-ratio: 1; border: 8px solid var(--cream); border-radius: 4px; background: var(--navy-light); overflow: hidden; }
+
+  .about-badge { position: absolute; top: 2rem; left: -1.5rem; background: var(--navy); color: var(--gold-light); padding: 1.25rem; border-radius: 4px; text-align: center; box-shadow: 0 8px 32px rgba(10,22,40,0.25); z-index: 2; }
+  .about-badge-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; line-height: 1; display: block; }
+  .about-badge-text { font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-top: 4px; }
+
+ 
+  .stats-band { background: var(--navy); padding: 4rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border-top: 3px solid var(--gold); }
+  .stat-cell { padding: 2.5rem 2rem; text-align: center; position: relative; }
+  .stat-cell:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 20%; bottom: 20%; width: 1px; background: rgba(255,255,255,0.08); }
+  .stat-big { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 700; color: var(--gold-light); line-height: 1; margin-bottom: 0.5rem; }
+  .stat-label { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
+
+
+  .gallery-section { padding: 7rem 0; background: var(--white); overflow: hidden; }
+  .gallery-header { padding: 0 4rem; margin-bottom: 3.5rem; display: flex; align-items: flex-end; justify-content: space-between; }
+  .slider-controls { display: flex; gap: 0.75rem; }
+  .slider-btn { width: 44px; height: 44px; border: 1px solid rgba(10,22,40,0.2); background: none; border-radius: 2px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; color: var(--navy); font-size: 1.2rem; }
+  .slider-btn:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .slider-track-wrap { overflow: hidden; cursor: grab; user-select: none; }
+  .slider-track-wrap:active { cursor: grabbing; }
+  .slider-track { display: flex; gap: 1.25rem; padding: 0 4rem; transition: transform 0.5s cubic-bezier(0.4,0,0.2,1); will-change: transform; }
+  .slide-card { flex: 0 0 calc(33.333% - 0.85rem); min-width: 320px; border-radius: 4px; overflow: hidden; background: var(--navy-mid); }
+
+  .slide-img-placeholder { width: 100%; height: 280px; background: var(--navy-light); overflow: hidden; display: block; }
+
+  .slide-caption { padding: 1.25rem 1.5rem; background: var(--navy); }
+  .slide-tag { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .slide-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--white); font-weight: 400; line-height: 1.4; }
+  .slider-dots { display: flex; justify-content: center; gap: 6px; margin-top: 2.5rem; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(10,22,40,0.15); cursor: pointer; transition: all 0.3s; }
+  .dot.active { background: var(--gold); width: 24px; border-radius: 3px; }
+
+ 
+  .why-section { padding: 7rem 4rem; background: var(--cream); }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+  .why-card { padding: 2.5rem 2rem; border: 1px solid rgba(10,22,40,0.1); border-radius: 4px; background: var(--white); transition: all 0.25s; position: relative; overflow: hidden; }
+  .why-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(10,22,40,0.1); }
+  .why-card:hover::before { transform: scaleX(1); }
+  .why-icon { width: 48px; height: 48px; border-radius: 4px; background: rgba(201,149,42,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 1.4rem; }
+  .why-card-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 0.75rem; }
+  .why-card-body { font-size: 0.88rem; color: #5a6a80; line-height: 1.75; font-weight: 300; }
+
+
+  .news-section { padding: 7rem 4rem; background: var(--navy); }
+  .news-section .section-title { color: var(--white); }
+  .news-section .section-eyebrow { color: var(--gold-light); }
+  .news-section .section-eyebrow::before { background: var(--gold-light); }
+  .news-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1.5rem; margin-top: 3.5rem; }
+  .news-card { background: var(--navy-mid); border-radius: 4px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); transition: border-color 0.2s; }
+  .news-card:hover { border-color: rgba(201,149,42,0.4); }
+
+
+  .news-thumb { width: 100%; height: 200px; background: var(--navy-light); overflow: hidden; display: block; }
+  .news-card.featured .news-thumb { height: 260px; }
+
+  .news-card-body { padding: 1.5rem; }
+  .news-date { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .news-card-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--white); line-height: 1.5; font-weight: 400; }
+  .news-card.featured .news-card-title { font-size: 1.3rem; }
+  .news-read-more { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--gold); font-size: 0.78rem; text-decoration: none; margin-top: 1rem; letter-spacing: 0.5px; transition: gap 0.2s; }
+  .news-read-more:hover { gap: 0.7rem; }
+
+  
+  .cta-band { padding: 6rem 4rem; background: var(--gold); text-align: center; position: relative; overflow: hidden; }
+  .cta-band::before { content: 'MSU-MCEST'; position: absolute; font-family: 'Playfair Display', serif; font-size: 12rem; font-weight: 900; color: rgba(10,22,40,0.06); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; z-index: 0; }
+  .cta-band .section-title, .cta-band p, .cta-band a { position: relative; z-index: 1; }
+  .cta-band .section-title { color: var(--navy); font-size: 2.5rem; margin-bottom: 1rem; }
+  .cta-band p { color: rgba(10,22,40,0.6); margin-bottom: 2rem; font-size: 1rem; font-weight: 300; }
+  .btn-dark { display: inline-block; padding: 0.9rem 2.5rem; background: var(--navy); color: var(--gold-light); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.5px; border-radius: 2px; transition: background 0.2s; }
+  .btn-dark:hover { background: var(--navy-light); }
+
+
+  footer { background: #060e1a; color: var(--text-muted); padding: 4rem; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 2rem; }
+  .footer-brand-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+  .footer-tagline { font-size: 0.82rem; line-height: 1.7; margin-bottom: 1.5rem; font-weight: 300; }
+  .footer-contact-item { font-size: 0.82rem; margin-bottom: 0.5rem; }
+  .footer-contact-item a { color: var(--text-muted); text-decoration: none; }
+  .footer-contact-item a:hover { color: var(--gold); }
+  .footer-col-title { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--white); margin-bottom: 1.25rem; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.6rem; }
+  .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; }
+  .footer-socials { display: flex; gap: 1rem; }
+  .footer-socials a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-socials a:hover { color: var(--gold); }
+
+  
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-content > * { opacity: 0; animation: fadeInUp 0.7s ease forwards; }
+  .hero-eyebrow { animation-delay: 0.2s; }
+  .hero-title { animation-delay: 0.4s; }
+  .hero-subtitle { animation-delay: 0.6s; }
+  .hero-actions { animation-delay: 0.8s; }
+  .hero-stats { opacity: 0; animation: fadeInUp 0.7s ease 1s forwards; }
+
+ 
+  @media (max-width: 1024px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero-content { padding: 7rem 2rem 3rem; }
+    .hero-year-stripe { display: none; }
+    .about { grid-template-columns: 1fr; padding: 5rem 2rem; }
+    .about-visual { display: none; }
+    .stats-band { grid-template-columns: repeat(2, 1fr); padding: 3rem 2rem; }
+    .stats-band .stat-cell:nth-child(2)::after { display: none; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .news-grid { grid-template-columns: 1fr; }
+    .news-card.featured .news-thumb { height: 200px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-header { padding: 0 2rem; }
+    .slider-track { padding: 0 2rem; }
+    .why-section, .news-section, .cta-band, footer { padding: 5rem 2rem; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero-title { font-size: 2.4rem; }
+    .stats-band { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: 1fr; }
+    .slide-card { min-width: 280px; flex: 0 0 85%; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo-circle">
+        <img src="images/Logo.webp" alt="MSU-MCEST Logo">
+    </div>
+    <div class="nav-brand-text">
+      MSU-MCEST
+      <span>Maigo, Lanao del Norte</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#" class="nav-cta">Apply Now</a></li>
+  </ul>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-year-stripe"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Est. 2001 &nbsp;·&nbsp; Maigo, Lanao del Norte</div>
+    <h1 class="hero-title">Your First Choice<br>for <em>Quality</em><br>Education</h1>
+    <p class="hero-subtitle">MSU-MCEST is a COPC-certified public institution committed to excellence in instruction, research, and community service — shaping the leaders of tomorrow.</p>
+    <div class="hero-actions">
+      <a href="#programs" class="btn-primary">Explore Programs</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+      <a href="http://msumcest.edu.ph/index.php" target="_blank" rel="noopener noreferrer" class="btn-visit">Visit Official Site ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">100%</div><div class="hero-stat-label">LET Passing Rate</div></div>
+      <div><div class="hero-stat-num">20+</div><div class="hero-stat-label">Programs</div></div>
+      <div><div class="hero-stat-num">2,009</div><div class="hero-stat-label">Students</div></div>
+    </div>
+  </div>
+</section>
+
+
+<div class="ticker-strip">
+  <div class="ticker-inner">
+    <span>Excellence in Education</span><span class="ticker-sep">◆</span>
+    <span>100% LET Passing Rate</span><span class="ticker-sep">◆</span>
+    <span>COPC Certified Institution</span><span class="ticker-sep">◆</span>
+    <span>ASEAN Award Recipient</span><span class="ticker-sep">◆</span>
+    <span>Industrial Innovation</span><span class="ticker-sep">◆</span>
+    <span>Board Topnotchers</span><span class="ticker-sep">◆</span>
+    <span>Excellence in Education</span><span class="ticker-sep">◆</span>
+    <span>100% LET Passing Rate</span><span class="ticker-sep">◆</span>
+    <span>COPC Certified Institution</span><span class="ticker-sep">◆</span>
+    <span>ASEAN Award Recipient</span><span class="ticker-sep">◆</span>
+    <span>Industrial Innovation</span><span class="ticker-sep">◆</span>
+    <span>Board Topnotchers</span><span class="ticker-sep">◆</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="about-text">
+    <div class="section-eyebrow">About Us</div>
+    <h2 class="section-title">Advancing Education, Science & Technology</h2>
+    <p class="about-body">MSU-MCEST — formerly the MSU-Maigo School of Arts and Trades — is a premier public institution located in Maigo, Lanao del Norte, Philippines. Specializing in industrial innovation and technical education, the college offers a wide range of programs designed to equip students with cutting-edge knowledge and practical skills.</p>
+    <div class="about-highlight-box">"MSU-MCEST envisions further expansion into the fields of science, technology, and innovation, responding proactively to the educational and developmental needs of surrounding communities."</div>
+    <a href="#programs" class="btn-primary">View All Programs</a>
+  </div>
+  <div class="about-visual">
+    <div class="about-img-main">
+      <img src="images/about.jpg" alt="MSU-MCEST Campus">
+    </div>
+    <div class="about-img-accent">
+      <img src="images/activity.jpg" alt="Campus Activity">
+    </div>
+    <div class="about-badge">
+      <span class="about-badge-num">25+</span>
+      <span class="about-badge-text">Years of Excellence</span>
+    </div>
+  </div>
+</section>
+
+
+<div class="stats-band">
+  <div class="stat-cell"><div class="stat-big">20</div><div class="stat-label">Available Programs</div></div>
+  <div class="stat-cell"><div class="stat-big">64</div><div class="stat-label">Empowered Personnel</div></div>
+  <div class="stat-cell"><div class="stat-big">81</div><div class="stat-label">Skilled Faculty</div></div>
+  <div class="stat-cell"><div class="stat-big">2,009</div><div class="stat-label">Happy Students</div></div>
+</div>
+
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header">
+    <div>
+      <div class="section-eyebrow">Campus Life</div>
+      <h2 class="section-title" style="margin-bottom:0">Life at MSU-MCEST</h2>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="prevBtn" aria-label="Previous">&#8592;</button>
+      <button class="slider-btn" id="nextBtn" aria-label="Next">&#8594;</button>
+    </div>
+  </div>
+  <div class="slider-track-wrap" id="sliderWrap">
+    <div class="slider-track" id="sliderTrack">
+
+      <div class="slide-card">
+        <div class="slide-img-placeholder">
+          <img src="images/1.jpg" alt="Achievements">
+        </div>
+        <div class="slide-caption">
+          <div class="slide-tag">Achievements</div>
+          <div class="slide-title">LET Board Topnotchers — 100% Passing Rate Maintained</div>
+        </div>
+      </div>
+
+      <div class="slide-card">
+        <div class="slide-img-placeholder">
+          <img src="images/2.jpg" alt="Recognition">
+        </div>
+        <div class="slide-caption">
+          <div class="slide-tag">Recognition</div>
+          <div class="slide-title">ASEAN & CHED Region 10 Quality Awards Recipient</div>
+        </div>
+      </div>
+
+      <div class="slide-card">
+        <div class="slide-img-placeholder">
+          <img src="images/malaysia.jpg" alt="Internationalization">
+        </div>
+        <div class="slide-caption">
+          <div class="slide-tag">Internationalization</div>
+          <div class="slide-title">Landmark Visits to Universities in Indonesia & Malaysia</div>
+        </div>
+      </div>
+
+      <div class="slide-card">
+        <div class="slide-img-placeholder">
+          <img src="images/integration.jpg" alt="Student Life">
+        </div>
+        <div class="slide-caption">
+          <div class="slide-tag">Student Life</div>
+          <div class="slide-title">Integration Day — Unity, Culture & Student Development</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="slider-dots" id="sliderDots"></div>
+</section>
+
+
+<section class="why-section" id="programs">
+  <div class="section-eyebrow">Why Choose MSU-MCEST</div>
+  <h2 class="section-title">Built for the Leaders<br>of Tomorrow</h2>
+  <div class="why-grid">
+    <div class="why-card"><div class="why-icon">🎓</div><div class="why-card-title">Skilled Instructors</div><p class="why-card-body">Equipped with industry expertise and a passion for teaching, our faculty mentor students with real-world skills in science and technology.</p></div>
+    <div class="why-card"><div class="why-icon">⭐</div><div class="why-card-title">COPC Certified</div><p class="why-card-body">Being COPC-certified is a mark of our unwavering commitment to quality education, efficiency, and world-class service standards.</p></div>
+    <div class="why-card"><div class="why-icon">🔬</div><div class="why-card-title">Industrial Innovation</div><p class="why-card-body">We equip students with cutting-edge knowledge and practical skills to revolutionize industries and drive progress in their fields.</p></div>
+    <div class="why-card"><div class="why-icon">🌏</div><div class="why-card-title">Global Recognition</div><p class="why-card-body">Recipient of the ASEAN Celebration and Regional Quality Awards from CHED Region 10 — internationally recognized for excellence.</p></div>
+    <div class="why-card"><div class="why-icon">📈</div><div class="why-card-title">100% LET Passing Rate</div><p class="why-card-body">Consistently achieving a perfect passing rate in the Licensure Examination for Teachers and producing board topnotchers nationwide.</p></div>
+    <div class="why-card"><div class="why-icon">🤝</div><div class="why-card-title">Community-Centered</div><p class="why-card-body">Responding proactively to the educational and developmental needs of surrounding communities through research, extension, and innovation.</p></div>
+  </div>
+</section>
+
+<section class="news-section" id="news">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3.5rem; flex-wrap:wrap; gap:1rem;">
+    <div>
+      <div class="section-eyebrow">Latest Updates</div>
+      <h2 class="section-title">News & Announcements</h2>
+    </div>
+    <a href="#" style="color:var(--gold); font-size:0.85rem; text-decoration:none; letter-spacing:0.5px;">View All News →</a>
+  </div>
+  <div class="news-grid">
+    <div class="news-card featured">
+      <div class="news-thumb">
+        <img src="images/awards.jpg" alt="ASEAN Award">
+      </div>
+      <div class="news-card-body">
+        <div class="news-date">2025</div>
+        <div class="news-card-title">MSU-MCEST Receives Award from ASEAN Celebration and Regional Quality Awards Conducted by CHED Region 10</div>
+        <a href="#" class="news-read-more">Read More →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-thumb">
+        <img src="images/msumcest.png" alt="Rename Notice">
+      </div>
+      <div class="news-card-body">
+        <div class="news-date">Rename Notice</div>
+        <div class="news-card-title">MSU-MSAT Officially Renamed to MSU-Maigo College of Education, Science, and Technology</div>
+        <a href="#" class="news-read-more">Read More →</a>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-thumb">
+        <img src="images/malaysia.jpg" alt="International">
+      </div>
+      <div class="news-card-body">
+        <div class="news-date">International</div>
+        <div class="news-card-title">MSU-MCEST Advances Internationalization with Visits to Universities in Indonesia and Malaysia</div>
+        <a href="#" class="news-read-more">Read More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="cta-band">
+  <h2 class="section-title">Ready to Begin Your Journey?</h2>
+  <p>Join thousands of students building futures at MSU-MCEST.</p>
+  <a href="http://msumcest.edu.ph/index.php" target="_blank" rel="noopener noreferrer" class="btn-dark">Apply for Admission</a>
+</div>
+
+\
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">MSU-MCEST</div>
+      <p class="footer-tagline">A globally recognized institution in education, science, and technology, committed to advancing instruction, research, innovations, peace and development.</p>
+      <div class="footer-contact-item">📍 P-4, Labu-ay, Maigo, Lanao del Norte</div>
+      <div class="footer-contact-item">📞 <a href="tel:+639358066913">+63 935 806 6913</a></div>
+      <div class="footer-contact-item">✉ <a href="mailto:secretary.msat@msu.edu.ph">secretary.msat@msu.edu.ph</a></div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <ul class="footer-links">
+        <li><a href="#">About</a></li><li><a href="#">Admission</a></li>
+        <li><a href="#">Academics</a></li><li><a href="#">Faculty &amp; Staff</a></li>
+        <li><a href="#">Research</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Campus</div>
+      <ul class="footer-links">
+        <li><a href="#">Campus Map</a></li><li><a href="#">Calendar</a></li>
+        <li><a href="#">News</a></li><li><a href="#">Downloads</a></li>
+        <li><a href="#">Jobs</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="#">Facebook</a></li><li><a href="#">Twitter</a></li>
+        <li><a href="#">LinkedIn</a></li><li><a href="#">Instagram</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+      <div style="margin-top:1.5rem;">
+        <div class="footer-col-title">Transparency</div>
+        <ul class="footer-links">
+          <li><a href="#">Transparency Seal</a></li>
+          <li><a href="#">Citizen's Charter</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Copyright &copy; 2025 <a href="https://msumcest.edu.ph" style="color:var(--gold);text-decoration:none;">www.msumcest.edu.ph</a>. All Rights Reserved.</span>
+    <div class="footer-socials">
+      <a href="#">FB</a><a href="#">TW</a><a href="#">IG</a><a href="#">YT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const track = document.getElementById('sliderTrack');
+  const wrap = document.getElementById('sliderWrap');
+  const dotsContainer = document.getElementById('sliderDots');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const cards = track.querySelectorAll('.slide-card');
+  const cardCount = cards.length;
+  let currentIndex = 0, startX = 0, autoTimer = null;
+
+  function getVisibleCount() {
+    const w = wrap.offsetWidth;
+    return w < 640 ? 1 : w < 1024 ? 2 : 3;
+  }
+  function getCardWidth() {
+    const gap = 20, visible = getVisibleCount();
+    const padding = wrap.offsetWidth < 1024 ? 64 : 128;
+    return (wrap.offsetWidth - padding - gap * (visible - 1)) / visible;
+  }
+  function maxIndex() { return Math.max(0, cardCount - getVisibleCount()); }
+
+  function buildDots() {
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i <= maxIndex(); i++) {
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (i === currentIndex ? ' active' : '');
+      dot.addEventListener('click', () => { goTo(i); resetAuto(); });
+      dotsContainer.appendChild(dot);
+    }
+  }
+  function updateDots() {
+    dotsContainer.querySelectorAll('.dot').forEach((d, i) => {
+      d.className = 'dot' + (i === currentIndex ? ' active' : '');
+    });
+  }
+  function goTo(index) {
+    const max = maxIndex();
+    if (index > max) index = 0;
+    if (index < 0) index = max;
+    currentIndex = index;
+    track.style.transform = `translateX(-${currentIndex * (getCardWidth() + 20)}px)`;
+    updateDots();
+  }
+  function startAuto() { stopAuto(); autoTimer = setInterval(() => goTo(currentIndex + 1), 3500); }
+  function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
+  function resetAuto() { stopAuto(); startAuto(); }
+
+  prevBtn.addEventListener('click', () => { goTo(currentIndex - 1); resetAuto(); });
+  nextBtn.addEventListener('click', () => { goTo(currentIndex + 1); resetAuto(); });
+  wrap.addEventListener('mouseenter', stopAuto);
+  wrap.addEventListener('mouseleave', startAuto);
+  wrap.addEventListener('mousedown', e => { startX = e.clientX; });
+  window.addEventListener('mouseup', e => {
+    const diff = e.clientX - startX;
+    if (Math.abs(diff) > 60) { goTo(diff < 0 ? currentIndex + 1 : currentIndex - 1); resetAuto(); }
+  });
+  wrap.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  wrap.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].clientX - startX;
+    if (Math.abs(diff) > 50) { goTo(diff < 0 ? currentIndex + 1 : currentIndex - 1); resetAuto(); }
+  });
+
+  buildDots();
+  startAuto();
+  window.addEventListener('resize', () => { buildDots(); goTo(currentIndex); });
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.padding = window.scrollY > 80 ? '0.75rem 4rem' : '1.2rem 4rem';
+  });
+</script>
+</body>
+</html>
